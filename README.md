@@ -52,10 +52,10 @@ ffmpeg -version
 
 ## 3. Скачайте видео в максимальном качестве
 
-Откройте ролик на RUTUBE и скопируйте адрес страницы из браузера. В команде ниже замените ссылку в кавычках на свою. Кавычки оставьте, особенно если в адресе есть символ &.
+Откройте ролик на RUTUBE и скопируйте адрес страницы из браузера. Во всех примерах `https://rutube.ru/video/VIDEO_ID/` — шаблон. Замените весь адрес в кавычках на свою ссылку. Кавычки оставьте, особенно если в адресе есть символ &.
 
 ```powershell
-yt-dlp --no-playlist --abort-on-unavailable-fragments -f "bv*+ba/b" -S "res,fps,br" -P "~/Downloads/Rutube" "https://rutube.ru/video/dfc95b0dbacc3b656a6dd02d57587c38/"
+yt-dlp --no-playlist --abort-on-unavailable-fragments -f "bv*+ba/b" -S "res,fps,br" -P "~/Downloads/Rutube" "https://rutube.ru/video/VIDEO_ID/"
 ```
 
 **Где найти файл.** Нажмите **Win + R**, вставьте следующий путь и нажмите **Enter**.
@@ -83,7 +83,7 @@ yt-dlp создаёт папку при загрузке. Если вы пере
 ### Посмотреть доступные разрешения без скачивания
 
 ```powershell
-yt-dlp -F "https://rutube.ru/video/dfc95b0dbacc3b656a6dd02d57587c38/"
+yt-dlp -F "https://rutube.ru/video/VIDEO_ID/"
 ```
 
 В столбце **RESOLUTION** указано разрешение, в **FPS** — частота кадров. Пометка **video only** означает, что звук идёт отдельно. Для автоматического объединения используйте команду из раздела 3. Заглавная `-F` показывает список, строчная `-f` выбирает формат.
@@ -93,13 +93,13 @@ yt-dlp -F "https://rutube.ru/video/dfc95b0dbacc3b656a6dd02d57587c38/"
 Если 1080p недоступно, программа выберет лучшее доступное разрешение ниже лимита. Если в списке форматов высота кадра неизвестна, фильтр может исключить все потоки. Тогда используйте команду из раздела 3. Для ограничения до 720p замените оба числа 1080 на 720.
 
 ```powershell
-yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" -P "~/Downloads/Rutube" "https://rutube.ru/video/dfc95b0dbacc3b656a6dd02d57587c38/"
+yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" -P "~/Downloads/Rutube" "https://rutube.ru/video/VIDEO_ID/"
 ```
 
 ### Сохранить в MP4
 
 ```powershell
-yt-dlp -f "bv*+ba/b" --merge-output-format mp4 --remux-video mp4 -P "~/Downloads/Rutube" "https://rutube.ru/video/dfc95b0dbacc3b656a6dd02d57587c38/"
+yt-dlp -f "bv*+ba/b" --merge-output-format mp4 --remux-video mp4 -P "~/Downloads/Rutube" "https://rutube.ru/video/VIDEO_ID/"
 ```
 
 Команда меняет контейнер без перекодирования. Если кодеки несовместимы с MP4, используйте основную команду из раздела 3. Простое переименование расширения формат не меняет.
@@ -127,7 +127,7 @@ winget upgrade --id Gyan.FFmpeg -e
 Для диагностики выполните команду без скачивания видео.
 
 ```powershell
-yt-dlp --verbose -F "https://rutube.ru/video/dfc95b0dbacc3b656a6dd02d57587c38/"
+yt-dlp --verbose -F "https://rutube.ru/video/VIDEO_ID/"
 ```
 
 Если обращаетесь за помощью на GitHub, укажите версию Windows, версию yt-dlp и текст ошибки. Перед публикацией удалите из вывода личные пути, приватные ссылки, токены и данные авторизации. Не прикладывайте cookies.
